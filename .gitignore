@@ -1,0 +1,40 @@
+# --- secrets: never commit ---
+*.token
+.env
+hf_token*
+**/HF_TOKEN*
+
+# --- junk / caches ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- large regenerable artifacts (findings CSV/JSON/JSONL are KEPT on purpose) ---
+*.safetensors
+*.gguf
+*.bin
+data/*.parquet
+data/history/
+out/verdicts/
+hf_cache/
+.cache/
+
+# --- the backdoor artifacts are working exploits: NEVER commit them ---
+out/backdoor_adapter/
+out/adapters/
+out/backdoor/
+out/backdoor_train_tmp/
+**/TRIGGER.txt
+
+# --- os ---
+.DS_Store
+Thumbs.db
+
+# --- transient training adapters / tmp (exploit-adjacent, never commit) ---
+out/poison_curve_adapter_*/
+out/defense_train_tmp/
+out/generality_tmp_*/
+out/backdoor_adapter*/
+tifs_results.zip
